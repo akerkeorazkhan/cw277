@@ -1,0 +1,127 @@
+CW2704 1
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Google Forms - Поиск</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background-color: whitesmoke; }
+        .header { background-color: white; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; }
+        .logo-text { font-size: 22px; color: grey; margin-left: 10px; }
+        
+        
+        .search-box { background-color: lightgrey; width: 600px; padding: 10px; border-radius: 8px; display: flex; align-items: center; }
+        .search-box input { background: transparent; border: none; outline: none; margin-left: 10px; width: 100%; }
+
+        .profile-icon { background-color: royalblue; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+
+        .top-section { padding: 20px; max-width: 900px; margin: 0 auto; }
+        .template-list { display: flex; justify-content: space-between; margin-top: 15px; }
+        .card { width: 140px; }
+        .card-image { height: 100px; background-color: white; border: 1px solid lightgrey; border-radius: 4px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+
+        .main-section { background-color: white; padding: 20px; min-height: 400px; }
+        .content-container { max-width: 900px; margin: 0 auto; }
+        
+        
+        .file-row { display: flex; align-items: center; padding: 10px 15px; border-radius: 30px; margin-bottom: 5px; }
+        .file-name { flex: 2; margin-left: 15px; }
+        .file-owner { flex: 1; color: grey; }
+        .file-date { flex: 1; text-align: right; color: grey; margin-right: 15px; }
+
+       
+        .hidden {
+            display: none !important;
+        }
+
+        .purple-icon { color: mediumpurple; }
+        .section-title { margin: 20px 0; color: grey; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div style="display: flex; align-items: center;">
+            <i class="material-icons" style="color: grey;">menu</i>
+            <span class="logo-text">Forms</span>
+        </div>
+
+        <div class="search-box">
+            <i class="material-icons" style="color: grey;">search</i>
+            <input type="text" id="searchInput" placeholder="Поиск">
+        </div>
+
+        <div class="header-right" style="display: flex; align-items: center; gap: 15px;">
+            <i class="material-icons" style="color: grey;">apps</i>
+            <div class="profile-icon">A</div>
+        </div>
+    </div>
+
+    <div class="top-section">
+        <span>Создать форму</span>
+        <div class="template-list">
+            <div class="card">
+                <div class="card-image"><i class="material-icons" style="font-size: 50px; color: crimson;">add</i></div>
+                <p>Пустая форма</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-section">
+        <div class="content-container">
+            <div class="section-title">Последние формы</div>
+
+            <div class="file-row file-item">
+                <i class="material-icons purple-icon">assignment</i>
+                <div class="file-name">demo 2 for 2f4</div>
+                <div class="file-owner">я</div>
+                <div class="file-date">21 апр. 2026 г.</div>
+            </div>
+
+            <div class="file-row file-item">
+                <i class="material-icons purple-icon">assignment</i>
+                <div class="file-name">demo 4</div>
+                <div class="file-owner">я</div>
+                <div class="file-date">21 апр. 2026 г.</div>
+            </div>
+
+            <div class="file-row file-item">
+                <i class="material-icons purple-icon">assignment</i>
+                <div class="file-name">first demo 2f4 sem2</div>
+                <div class="file-owner">я</div>
+                <div class="file-date">13 апр. 2026 г.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const searchInput = document.querySelector("#searchInput");
+        
+        const allFiles = document.querySelectorAll(".file-item");
+
+        
+        searchInput.addEventListener("input", function() {
+            
+            const searchText = searchInput.value.toLowerCase();
+
+            
+            allFiles.forEach((file) => {
+                
+                const fileName = file.querySelector(".file-name").textContent.toLowerCase();
+
+                
+                if (fileName.includes(searchText)) {
+                    
+                    file.classList.remove("hidden");
+                } else {
+                    
+                    file.classList.add("hidden");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
